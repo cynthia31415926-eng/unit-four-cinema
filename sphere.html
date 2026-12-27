@@ -305,7 +305,7 @@ body.hidden #captions{bottom:max(6vh,var(--foot))}
   <p>11 段动态全景和 13 张独立定格由三维场景直接渲染。镜头、动作、火势与下流过程含叙事演绎。定点环看仅能改变朝向和视野。</p>
   <p>可选 2K、4K 与 5.7K 全景影片。画面卡顿时请选择流畅 2K。定格原图为 8K，手机默认以 4K 显示。随视角声场会额外载入 23 MB 音频。</p>
   <label class="qualityBox"><select aria-label="全景影片清晰度" id="vrOptions"></select></label><button class="ghost" id="switchFilm">切换画质</button>
-  <div class="downloads"><a href="./walk.html?tour">随白班走进厂区</a><a href="./titles/panorama.srt" download>下载字幕</a></div>
+  <div class="downloads"><a href="./walk.html?tour">随白班走进厂区</a><a href="./titles/panorama.srt" download>下载字幕</a><a id="fileLink" href="https://github.com/cynthia31415926-eng/unit-four-cinema/releases/download/cinema-v1/vr57.mp4" download>保存全景母版</a></div>
  </aside>
  <div id="error" hidden><div><h3>全景未能载入</h3><p></p><a href="./">回到放映厅</a>　<a href="./media/short.mp4">直接看宽银幕版</a></div></div>
  <noscript>请使用启用了 JavaScript 的浏览器观看。也可以<a href="./media/short.mp4">看一分钟宽银幕版</a>。</noscript>
@@ -383,6 +383,11 @@ let imageWidth=0,imageHeight=0,program,uniforms,tex;
 const web2=typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
 const maxTex=gl.getParameter(gl.MAX_TEXTURE_SIZE),limited=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<1100;
 const maxPhoto=Math.min(maxTex,limited?4096:8192);
+const stillLabel=(maxPhoto>=8192?'8K':maxPhoto>=4096?'4K':maxPhoto>=2048?'2K':'高清')+' 定格';
+for(const k of ['frameMode','freeze']){
+ const textNode=$(k).lastChild;
+ if(textNode?.nodeType===3)textNode.textContent=textNode.textContent.replace('8K 定格',stillLabel);
+}
 function setup(){
  function shader(stage,code){
   const s=gl.createShader(stage);gl.shaderSource(s,code);gl.compileShader(s);
@@ -702,7 +707,7 @@ video.addEventListener('pause',()=>{killField();$('pause').firstElementChild.inn
 video.addEventListener('waiting',()=>{killField()});
 video.addEventListener('seeking',()=>{killField()});
 video.addEventListener('seeked',()=>{if(mode==='film'&&!loading){renderMovie(video.currentTime);playField()}});
-video.addEventListener('ended',()=>{show();killField();timeUI(60);toast('放映结束　可切换到 8K 定格继续环看',5000)});
+video.addEventListener('ended',()=>{show();killField();timeUI(60);toast('放映结束　可切换到 '+stillLabel+' 继续环看',5000)});
 function toggle(){
  if(mode==='cover')film(0);
  else if(mode==='still')rejoin();

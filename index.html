@@ -213,6 +213,7 @@ header nav{margin-left:auto;margin-right:clamp(6px,1.6vw,32px)}
 #definition select{font:14px/1.4 inherit;appearance:none;-webkit-appearance:none;padding:5px 26px 5px 10px;background:#18232d;color:#dfe3e6}
 #definition:after{content:'';position:absolute;right:11px;top:43%;width:6px;height:6px;transform:rotate(45deg) translateY(-50%);border:solid #d4d8da;border-width:0 1.5px 1.5px 0;pointer-events:none}
 #waitMovie{pointer-events:none;position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;background:#0c141ddb;border-radius:20px;padding:8px 16px;font-size:14px;white-space:nowrap}
+#quickLight{pointer-events:auto;border-left:1px solid #ffffff44;padding:3px 0 3px 10px;color:var(--sun);font:inherit;cursor:pointer}
 #waitMovie:before{width:12px;height:12px;border:2px solid #fff4;border-top-color:var(--sun);content:'';border-radius:50%;animation:roll .9s linear infinite}
 @keyframes roll{to{transform:rotate(360deg)}}
 #problem{max-width:min(95%,490px);height:fit-content;inset:36% auto auto 50%;transform:translate(-50%,-50%);width:max-content;background:#10171deb}
@@ -232,6 +233,9 @@ header nav{margin-left:auto;margin-right:clamp(6px,1.6vw,32px)}
  #definition select{font-size:12px;padding:5px 17px 5px 6px}.choices .choice{padding:7px 5px}
 }
 
+@media (min-width:731px){#waitMovie{top:24%}}
+@media (max-width:730px){#waitMovie{top:5px;left:6px;transform:none;gap:6px;padding:3px 9px;font-size:12px;z-index:3;border-radius:4px}#quickLight{pointer-events:auto;border-left:1px solid #ffffff44;padding:3px 0 3px 10px;color:var(--sun);font:inherit;cursor:pointer}
+#waitMovie:before{display:none}#quickLight{padding:3px 0 3px 6px}}
 </style></head>
 <body id="home">
 <header><div class="wrap">
@@ -255,7 +259,7 @@ header nav{margin-left:auto;margin-right:clamp(6px,1.6vw,32px)}
 </div><div class="edge"><b id="runtime">01:00</b><span>2.39 ∶ 1 　/　 24 FPS</span></div>
 </div>
 <button hidden id="backprint">返回封面</button>
-<div id="waitMovie" hidden role="status">正在缓冲影片</div>
+<div id="waitMovie" hidden role="status">正在缓冲影片<button id="quickLight" hidden>用省流版续播</button></div>
  <div id="problem" hidden>影片暂未播放。<button id="tryAgain">用省流版重试</button>　<a id="fallback">单独打开</a></div>
 </div>
 <div class="bar row">
@@ -265,8 +269,8 @@ header nav{margin-left:auto;margin-right:clamp(6px,1.6vw,32px)}
 <button class="choice" aria-pressed="false">扩展版 · 原声</button>
 </div>
 <div class="options" id="movieTools"><label id="definition"><select id="qualitySelect" aria-label="影片清晰度"><option value="media">高清</option><option value="light">省流</option></select></label><a id="direct" title="在独立窗口打开" target="_blank" rel="noopener">单独播放</a>
-
-
+<a id="master" data-hq title="保存 4K 正片，文件较大" target="_blank" rel="noopener">4K 下载</a>
+<a id="plain" data-hq title="保存 4K 无字版，文件较大" target="_blank" rel="noopener">无字下载</a>
 <a id="sub" download>字幕</a></div>
 </div>
 <div id="chapters" aria-label="按段落播放"></div>
@@ -274,7 +278,7 @@ header nav{margin-left:auto;margin-right:clamp(6px,1.6vw,32px)}
 </section>
 <section class="slot" id="panorama">
 <div class="divide"><div><span class="overline">01　/　360° 全景影片</span><h2>站在那一分钟里</h2></div>
-<p>从控制室的值班桌前，到厂房的屋顶。拖动画面环看四周，戴上耳机开启随视角声场，听消防车从身边驶过。可以随时停下来，切到 8K 定格看细节。</p></div>
+<p>从控制室的值班桌前，到厂房的屋顶。拖动画面环看四周，戴上耳机开启随视角声场，听消防车从身边驶过。随时暂停，切换到高清定格看细节，最高支持 8K。</p></div>
 <div class="panoGrid">
 <a class="panoMain" href="./sphere.html"><img src="./thumb/cover-rupture.jpg" alt="四号机组屋顶的破口" loading="lazy">
 <div><span>11 段全景　 /　 13 张定格</span><strong>回到现场</strong><b class="start">打开全景影片　01:00</b></div></a>
@@ -285,7 +289,7 @@ header nav{margin-left:auto;margin-right:clamp(6px,1.6vw,32px)}
 <a href="./sphere.html?scene=flowing"><img src="./thumb/cover-flowing.jpg" alt="" loading="lazy"><span>熔融下流</span></a>
 <a href="./sphere.html?scene=cold"><img src="./thumb/cover-cold.jpg" alt="" loading="lazy"><span>凝固沉积</span></a>
 </div>
-<div class="bar row"><p class="fine">各场景为定点环看。全景版有独立的剪辑、声音和字幕，戴耳机观看时请先调低音量。</p><div class="options"><a href="./titles/panorama.srt" download>全景版字幕</a></div></div>
+<div class="bar row"><p class="fine">各场景为定点环看。全景版有独立的剪辑、声音和字幕，戴耳机观看时请先调低音量。</p><div class="options"><a data-hq download href="https://github.com/cynthia31415926-eng/unit-four-cinema/releases/download/cinema-v1/vr57.mp4">下载 5.7K 全景母版</a><a href="./titles/panorama.srt" download>全景版字幕</a></div></div>
 </section>
 <section class="slot" id="damage">
 <div class="divide"><div><span class="overline">02　/　四号机组外景</span><h2>屋顶消失的地方</h2></div>
@@ -342,7 +346,7 @@ header nav{margin-left:auto;margin-right:clamp(6px,1.6vw,32px)}
   </div></div>
  </div>
  <div class="actionLine"><input id="shareUrl" type="text" readonly aria-label="公开链接" value="https://cynthia31415926-eng.github.io/unit-four-cinema/"><button id="copyLink">复制链接</button></div>
- <div class="extras"><button id="sendLink" hidden>系统分享</button><a href="./images/ticket.jpg" id="savePoster" download="一时二十三分_放映厅邀请卡.jpg">保存邀请卡</a><span role="status" id="sent"></span></div>
+ <div class="extras"><button id="sendLink" hidden>系统分享</button><a href="./images/ticket.jpg" id="savePoster" download="一时二十三分_放映厅邀请卡.jpg">保存邀请卡</a><a id="saveOffline" href="https://github.com/cynthia31415926-eng/unit-four-cinema/releases/download/cinema-v1/unit-four-offline.zip" rel="noopener" download="unit-four-offline.zip" title="压缩包约 62 MB，解压后用电脑浏览器打开">下载离线版</a><span role="status" id="sent"></span></div>
 </dialog>
 <dialog id="person" aria-labelledby="who"><div id="profile">
 <img id="pic" alt=""><div id="bio"><div id="badge" class="overline"></div><h2 id="who"></h2>
@@ -386,6 +390,7 @@ header nav{margin-left:auto;margin-right:clamp(6px,1.6vw,32px)}
 <p><a target="_blank" rel="noopener" href="https://www.unscear.org/unscear/uploads/documents/publications/UNSCEAR_2000_Annex-J.pdf#page=4">UNSCEAR · 2000 年报告附件 J</a><a target="_blank" rel="noopener" href="https://www.chnpp.gov.ua/en/about/history-of-the-chnpp/accident-of-1986">切尔诺贝利核电站 · 事后处置</a></p>
 </div></article>
 
+<article id="offline"><h3>离线放映厅<br>电脑浏览器版</h3><div><p>网络不稳定时，可把影片、全景、岗位和三维模型一起保存。解压后用电脑浏览器打开 <b>Unit4-Cinema.html</b> 即可观看。离线版已压缩，高清影片可在页首单独下载。</p><p><a href="https://github.com/cynthia31415926-eng/unit-four-cinema/releases/download/cinema-v1/unit-four-offline.zip" rel="noopener" download="unit-four-offline.zip">下载离线放映厅（ZIP，约 62 MB）</a></p></div></article>
 <div class="download"><a href="./titles/short.srt" download>一分钟版字幕</a><a href="./titles/extended.srt" download>扩展版字幕</a><a href="./titles/mandarin.srt" download>普通话与广播译文</a></div>
 </section>
 </main>
@@ -422,10 +427,16 @@ const lowBandwidth=!!(navigator.connection?.saveData||navigator.connection?.down
 const quality=$('qualitySelect');
 quality.value=lowBandwidth?'light':'media';
 function videoLink(n){return versions[n][0].replace('media/',quality.value+'/')}
-let slowTimer;
-function readyScreen(){clearTimeout(slowTimer);$('waitMovie').hidden=true}
+let slowTimer,alternativeTimer;
+function readyScreen(){
+ clearTimeout(slowTimer);clearTimeout(alternativeTimer);
+ $('quickLight').hidden=true;$('waitMovie').hidden=true}
 function waitingScreen(){
- readyScreen();slowTimer=setTimeout(()=>{if($('curtain').hidden&&!movie.paused&&!movie.error&&movie.readyState<3)$('waitMovie').hidden=false},600)
+ readyScreen();
+ alternativeTimer=setTimeout(()=>{
+  if(!$('waitMovie').hidden&&quality.value==='media'&&!movie.error&&!movie.paused&&movie.readyState<3)$('quickLight').hidden=false;
+ },2550);
+ slowTimer=setTimeout(()=>{if($('curtain').hidden&&!movie.paused&&!movie.error&&movie.readyState<3)$('waitMovie').hidden=false},600)
 }
 ['playing','canplay','pause','ended','error'].forEach(e=>movie.addEventListener(e,readyScreen));
 ['play','waiting','seeking','loadstart'].forEach(e=>movie.addEventListener(e,waitingScreen));
@@ -438,6 +449,7 @@ function switchDefinition(){
  if(wasOn)start(pos);else{movie.preload='auto';movie.currentTime=pos}
 }
 quality.addEventListener('change',switchDefinition);
+$('quickLight').onclick=()=>{if(quality.value!=='light'){quality.value='light';switchDefinition()}};
 $('tryAgain').onclick=()=>{quality.value='light';switchDefinition();if(movie.paused)start(movie.currentTime)};
 
 function flipCurtain(visible){
@@ -475,8 +487,8 @@ function choose(n){
  document.querySelector('.start').textContent=n?'播放扩展版':'播放短片';
  all('.choice').forEach((e,i)=>e.setAttribute('aria-pressed',i===n));
  link('direct',source);link('fallback',source);
-
-
+ link('master',n?'https://github.com/cynthia31415926-eng/unit-four-cinema/releases/download/cinema-v1/extended-4k.mp4':'https://github.com/cynthia31415926-eng/unit-four-cinema/releases/download/cinema-v1/short-4k.mp4');
+ link('plain',n?'https://github.com/cynthia31415926-eng/unit-four-cinema/releases/download/cinema-v1/extended-clean-4k.mp4':'https://github.com/cynthia31415926-eng/unit-four-cinema/releases/download/cinema-v1/short-clean-4k.mp4');
  link('sub',n?(n===1?'./titles/mandarin.srt':'./titles/extended.srt'):'./titles/short.srt');
  $('printnote').textContent=(n?'扩展版约 2 分 04 秒，俄语通话和疏散广播为重演。':'含短暂强光、爆炸及警报声，请先调低音量。俄语对讲和广播为重演。')+(n&&$('master')?'下载的 4K 正片默认原声，可在播放器中选择普通话音轨。':'');
  selected=stamps[Number(!!n)];$('chapters').replaceChildren();
