@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b1015">
+<title>回到现场 · 切尔诺贝利四号机组　360°</title>
+<link rel="canonical" href="https://cynthia31415926-eng.github.io/unit-four-cinema/sphere.html">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<meta name="description" content="走进切尔诺贝利四号机组。从一个夜班，到一座城市的撤离。观看短片和扩展版，也可以自由环看、跟随白班、探索三维剖面。历史情景重建。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="四号机组放映厅">
+<meta property="og:title" content="回到现场 · 切尔诺贝利四号机组　360°">
+<meta property="og:description" content="走进切尔诺贝利四号机组。从一个夜班，到一座城市的撤离。观看短片和扩展版，也可以自由环看、跟随白班、探索三维剖面。历史情景重建。">
+<meta property="og:url" content="https://cynthia31415926-eng.github.io/unit-four-cinema/sphere">
+<meta property="og:image" content="https://cynthia31415926-eng.github.io/unit-four-cinema/images/1.jpg">
+<meta property="og:image:alt" content="三维重建的夜间四号机组">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>:root{--bg:#0d1319;--fg:#faf6f0;--sub:#d1d6d6;--warm:#ffc285;--soft:#bacacf3d;--pane:#0e171fd9;--mono:"SFMono-Regular",Menlo,Consolas,monospace;--book:"Songti SC","Noto Serif SC",STSong,serif;--side:max(24px,3.8vw,env(safe-area-inset-left));--top:max(26px,env(safe-area-inset-top));--foot:max(27px,env(safe-area-inset-bottom))}
+*{box-sizing:border-box}
+html,body,main{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--fg)}
+body{font:15px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}#sky:focus{outline:0}
+main{isolation:isolate;position:relative;height:100dvh}
+button,a,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation}
+a{text-decoration:none}
+a:hover,button:hover{color:var(--warm)}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:none;padding:0;min-width:36px;min-height:38px;transition:background .18s,color .18s,border-color .18s}
+h1,h2,h3,h4,p{margin:0}
+[hidden]{display:none!important}
+h1,h2{font-family:var(--book);letter-spacing:.045em;line-height:1.19}
+i,em{font-style:normal}b,h3{font-weight:550}svg{display:block;width:21px;height:21px}
+i[data-icon]{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+#stage,#sky{user-select:none;-webkit-user-select:none}
+#sky,.backdrop,#shade{position:absolute;inset:0;width:100%;height:100%}
+.backdrop{z-index:-2;background:center/cover url("./thumb/cover-rupture.jpg")}
+#sky{z-index:-1;cursor:grab;display:block;touch-action:none}
+#sky:active{cursor:grabbing}
+#reel{position:absolute;width:1px;height:1px;bottom:0;right:0;pointer-events:none;opacity:.001;z-index:-3}
+#shade{pointer-events:none;background:linear-gradient(180deg,#03090ebf,transparent 19%,transparent 64%,#071016ba 87%,#080e15ed);transition:opacity .38s}
+body[data-mode=cover] #shade{background:linear-gradient(0deg,#050b12ed 0%,#07101a5b 42%,transparent 67%,#09131c7a),linear-gradient(76deg,#060d16ce 0%,#060d164c 36%,transparent 63%)}
+#cover,#movieDesk,#album,#sourcebar{display:none}
+body[data-mode=cover] #cover,body[data-mode=film] #movieDesk,body[data-mode=still] #album{display:block}
+body[data-mode=cover] #sourcebar{display:flex}
+.chrome{transition:opacity .34s,visibility .34s;position:absolute}
+body.hidden .chrome,body.hidden #tip,body.hidden #shade{opacity:0!important;visibility:hidden;pointer-events:none}
+body.hidden #sky{cursor:none}
+body.drag #shade{opacity:.35}
+body.drag #cover{opacity:.24}
+header{top:var(--top);left:var(--side);right:var(--side);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;pointer-events:none;z-index:3}
+header>*{pointer-events:auto}
+#brand{display:inline-flex;width:max-content;align-items:center;gap:11px;text-shadow:0 1px 4px #0007}
+#brand span{color:var(--warm);border:1px solid #ffc2858c;width:35px;height:35px;display:grid;place-items:center;font:17px var(--mono);border-radius:50%}
+#brand b{letter-spacing:.13em;font-size:16px}
+#brand i{height:17px;width:1px;background:#ffffff5c;margin:0 3px}
+#brand em{font:15px var(--mono);color:#fff6}
+.switch,.headOptions,.rail,.ghost,#tip,#sceneLabel,.frameLink,#sourcebar button{background:#0e161eae;border:1px solid #e5f3ff32;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.switch,.headOptions,.rail{border-radius:26px;display:flex;align-items:center}
+.switch{padding:4px;gap:2px}
+.switch button{min-height:35px;padding:0 20px;border-radius:21px;font-size:14px;color:#eeeef2}
+.switch button[aria-pressed=true]{background:#efeae2;color:#0d171f;font-weight:600}
+.switch svg{width:17px;height:17px}
+.headOptions{justify-self:end;padding:2px 9px}
+.headOptions button{font-size:14px;min-width:41px}
+.headOptions button:first-child{margin-left:7px;padding-right:10px}
+.headOptions svg{width:20px;height:20px}
+#looking{right:var(--side);top:46%;transform:translate(9px,-50%);display:flex;flex-direction:column;align-items:center;gap:13px}
+#reset{background:#121c23a1;border-radius:50%;width:59px;height:59px;backdrop-filter:blur(14px)}
+#reset svg{width:100%;height:100%}
+.rail{flex-direction:column;width:44px;padding:6px 0}
+.rail button{min-height:41px}
+.rail #turn{margin-top:3px;padding-top:4px;border-top:1px solid #eff6ff2d;min-width:29px}
+button[aria-pressed=true]{color:var(--warm)}
+#tip{display:flex;align-items:center;gap:9px;right:var(--side);bottom:calc(var(--foot) + 154px);font-size:12px;letter-spacing:.02em;color:#fbfbfb;padding:8px 14px;border-radius:30px;pointer-events:none;opacity:0}
+body[data-mode=cover] #tip{bottom:calc(var(--foot) + 63px)}
+#tip.up{opacity:1}
+#cover{left:max(6.5vw,var(--side));bottom:max(11.8vh,66px);pointer-events:none;max-width:84%;text-shadow:0 2px 22px #050b13ab}
+#cover .launch{pointer-events:auto}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--warm);font-size:13px;letter-spacing:.14em;font-weight:500}
+.kicker::before{content:"";width:29px;height:1px;background:currentColor}
+h1{font-size:clamp(48px,5.05vw,105px);margin:19px 0}
+#cover p{color:#f2f3f4;font-size:clamp(16px,1.28vw,21px);letter-spacing:.032em}
+.launch,.flex,.controls,.gallery,.location,.meta,.partners{display:flex;align-items:center}
+.launch{gap:13px;margin:33px 0 16px;flex-wrap:wrap}
+.cta,.ghost{border-radius:32px;min-height:49px;font-size:15px;padding:0 22px;gap:10px}
+.cta{color:#101721;background:var(--warm);font-weight:600}
+.cta:hover{background:#ffe2be;color:#101721}
+.cta svg,.ghost svg{width:18px;height:18px}
+.cta span{padding-left:10px;border-left:1px solid #52361845;font:13px var(--mono)}
+.ghost{border:1px solid #ffffff67;background:#09121d6b}
+.ghost:hover{border-color:var(--warm)}
+#cover small{color:#d4d8da;font-size:13px;letter-spacing:.016em}
+#sourcebar{bottom:var(--foot);right:var(--side);font-size:12px;flex-direction:row-reverse;align-items:center;gap:15px;color:#d7e1e3}
+#sourcebar button{font-size:13px;padding:0 14px;border-radius:24px}
+#sourcebar svg{width:17px;height:17px}
+#captions{position:absolute;text-align:center;left:6.5vw;right:6.5vw;bottom:calc(var(--foot) + 133px);transition:bottom .24s;pointer-events:none;text-shadow:0 1px 5px #000}
+#captions span,#captions b{background:#060c11c9;border-radius:3px;display:inline-block;line-height:1.54;padding:3px .7em;font-weight:500}
+#captions span{color:var(--warm);font-size:clamp(13px,1.05vw,21px);margin-bottom:3px}
+#captions b{font-size:clamp(17px,1.52vw,32px);letter-spacing:.036em}
+body.hidden #captions{bottom:max(6vh,var(--foot))}
+#movieDesk,#album{left:var(--side);right:var(--side);bottom:var(--foot)}
+#movieDesk{bottom:calc(var(--foot) - 4px)}
+.location,.meta,.controls{justify-content:space-between;gap:16px}
+#sceneLabel,.frameLink{font-size:13px;min-height:34px;border-radius:24px;padding:0 14px}
+#sceneLabel span{font:13px var(--mono);color:var(--warm);margin-right:4px}
+#sceneLabel svg,.frameLink svg{height:17px;width:17px}
+#timeline{height:32px;cursor:pointer;position:relative;display:flex;align-items:center;margin:4px 0}
+#scrub{cursor:pointer;position:absolute;left:0;top:0;opacity:.0001;height:100%;width:100%;margin:0;touch-action:none}
+#timeline:focus-within{outline:1px solid #ffc28591}
+.track{width:100%;height:4px;background:#b9c1ca61;position:relative}
+#fill{background:var(--warm);height:100%;width:0;position:relative}
+#fill::after{content:"";position:absolute;right:0;top:50%;transform:translate(50%,-50%);width:11px;height:11px;border-radius:50%;background:#fff3e8;z-index:1;box-shadow:0 0 10px #f6bc7c59}
+#hoverTime{position:absolute;bottom:32px;transform:translateX(-50%);z-index:1;min-width:max-content;padding:6px 12px;border-radius:5px;font-size:12px;background:#07111a}
+#markers i{position:absolute;top:calc(50% - 4px);height:8px;background:#112230;width:3px}
+.flex{gap:11px}
+#counter{font:14px var(--mono);margin-left:13px}
+#counter em{color:#bec7ce}
+.controls button{min-height:37px}
+#tracking{font-size:13px}
+#tracking svg,#pause svg{height:25px;width:25px}
+#cc svg{width:24px;height:24px}
+.meta{margin-bottom:16px;align-items:flex-end;text-shadow:0 2px 7px #000a}
+#metaName{font-size:clamp(24px,2.3vw,45px);margin-top:10px}
+.partners{gap:10px}
+.partners .ghost{min-height:40px;font-size:14px;padding:0 17px;background:#09121da3;border-color:#ffffff58}
+#twin{color:var(--warm)}
+.gallery{gap:9px}
+.gallery>button{height:55px;width:36px;background:#ffffff0c;border-radius:5px}
+#thumbs{flex:1;overflow:auto;display:flex;gap:7px;padding:3px 1px;scrollbar-width:none;scroll-snap-type:x proximity}
+#thumbs::-webkit-scrollbar{display:none}
+#thumbs button{flex:1 0 106px;aspect-ratio:1.89;position:relative;overflow:hidden;border-radius:5px;border:1px solid #f8fcff4f;scroll-snap-align:start;background:#1a2028}
+#thumbs button img{width:100%;height:100%;object-fit:cover;opacity:.67;pointer-events:none}
+#thumbs button:is(:hover,[aria-pressed=true]) img{opacity:1}
+#thumbs button[aria-pressed=true]{border:2px solid var(--warm);box-shadow:0 0 0 1px #04080e}
+#thumbs button span{position:absolute;left:4px;bottom:4px;color:#fff;font:11px var(--mono);background:#0d121ad9;padding:2px 4px;border-radius:2px}
+#thumbs button[aria-pressed=true] span{background:var(--warm);color:#07101a}
+#loading,#notify{pointer-events:none;position:absolute;left:50%;transform:translateX(-50%);background:#07101ce8;border:1px solid var(--soft);padding:9px 17px;border-radius:25px;gap:11px;align-items:center;justify-content:center;font-size:14px;width:max-content;max-width:90vw;text-align:center;display:flex}
+#loading{top:calc(50% - 24px)}
+#spinner{width:16px;height:16px;border:2px solid #ffffff40;border-right-color:var(--warm);border-radius:50%;animation:spin .94s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#notify{opacity:0;top:calc(var(--top) + 64px);transition:opacity .24s}
+#notify.visible{opacity:1}
+#retry{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%)}
+#veil{position:absolute;inset:0;z-index:10;background:#070c126b}
+#notes{position:absolute;z-index:11;right:0;top:0;bottom:0;overflow:auto;max-width:100%;width:403px;padding:var(--top) 30px calc(var(--foot) + 12px);background:#101820f7;border-left:1px solid var(--soft);user-select:text;-webkit-user-select:text;box-shadow:-5px 0 44px #060c154b}
+#notes .flex{justify-content:space-between;margin-bottom:24px}
+#notes h3{font-size:17px;letter-spacing:.07em}
+#notes img{width:100%;border-radius:4px;display:block;margin-bottom:24px}
+#notes .kicker{font-size:12px}
+#notes h2{font-size:27px;margin:10px 0}
+#notes h4{margin:24px 0 9px;padding-top:20px;border-top:1px solid var(--soft);font-size:16px}
+#notes p{line-height:1.91;color:#dae0e3;font-size:14px;margin-bottom:14px}
+#notes a{color:var(--warm);font-size:14px;margin-right:12px;line-height:2.3}#notes a:hover{text-decoration:underline}
+#error,noscript{position:absolute;inset:0;display:grid;place-items:center;background:#0d151bf2;z-index:14;padding:25px}
+#error p{max-width:510px;margin:14px 0;color:var(--sub)}
+#error a{color:var(--warm)}
+@media (max-width:880px){:root{--side:max(16px,env(safe-area-inset-left));--top:max(16px,env(safe-area-inset-top));--foot:max(18px,env(safe-area-inset-bottom))}#brand b,#brand i,.headOptions b{display:none}.headOptions button:first-child{padding:0;margin:0}#looking{right:calc(var(--side) + 2px)}#cover{left:5.9vw}#tip{display:none}.switch button{padding:0 14px}#sourcebar{bottom:var(--foot)}}
+@media (max-width:640px){
+ #brand em,#hide,#quality,.switch i,#tracking span,#sceneLabel i{display:none}
+ #brand span{height:33px;width:33px;font-size:15px}
+ header{gap:3px;grid-template-columns:auto 1fr auto}
+ .switch{justify-self:center;padding:3px}
+ .switch button{padding:0 13px;font-size:13px;min-height:33px}
+ .headOptions{padding:1px 4px}
+ .headOptions button{min-width:34px;min-height:35px}
+ #looking{top:34%;transform:translate(8px,-50%);gap:8px}
+ #reset{width:47px;height:47px}
+ .rail{width:37px;padding:3px 0}
+ .rail button{min-width:31px;min-height:35px}
+ .rail svg{width:18px;height:18px}
+ #cover{bottom:calc(var(--foot) + 65px);max-width:90%;left:5vw}
+ #cover .kicker{font-size:11px}
+ h1{font-size:clamp(38px,10.1vw,62px);margin:12px 0}
+ #cover p{font-size:15px;max-width:20em}
+ .launch{gap:9px;margin:21px 0 13px}
+ .cta,.ghost{font-size:13px;min-height:44px;padding:0 14px;gap:6px}
+ .cta span{font-size:11px;padding-left:7px}
+ #cover small{font-size:11px}
+ #sourcebar button{min-height:35px;font-size:12px}
+ #movieDesk{bottom:calc(var(--foot) - 4px)}
+ #sceneLabel,.frameLink{font-size:12px;padding:0 10px;gap:5px;min-height:32px}
+ #sceneLabel span{font-size:11px}
+ .flex,.location{gap:4px}
+ #counter{font-size:12px;margin-left:4px}
+ .controls button{min-width:31px}
+ .controls svg{height:19px;width:19px}
+ #captions{bottom:calc(var(--foot) + 130px)}
+ #captions b{font-size:16px}
+ .meta{align-items:flex-start;gap:10px;flex-direction:column}
+ .meta .kicker{font-size:11px;letter-spacing:.06em}
+ .meta h2{font-size:26px;margin-top:5px}
+ .partners .ghost{font-size:12px;padding:0 12px;min-height:34px}
+ #thumbs button{flex-basis:95px}
+ .gallery{gap:4px}.gallery>button{min-width:24px;width:24px;height:50px}
+}
+@media (max-width:390px){.launch span,#sceneLabel span{display:none}.switch button{padding:0 11px}#notes{padding-left:19px;padding-right:19px}#captions{left:4vw;right:4vw}#captions b{font-size:15px}#cover small{max-width:265px;display:block}}
+@media (max-height:550px){
+ :root{--top:max(9px,env(safe-area-inset-top));--foot:max(9px,env(safe-area-inset-bottom))}
+ .switch,.headOptions{padding:2px}.switch button,.headOptions button{min-height:30px;font-size:12px}.headOptions button{min-width:32px}
+ #cover{bottom:calc(10vh + 6px)}#cover .kicker{font-size:11px}h1{font-size:37px;margin:6px 0}#cover p{font-size:13px}.launch{margin:14px 0 9px}
+ .launch button{min-height:38px;font-size:13px}#cover small{font-size:11px}#sourcebar{bottom:10px}#sourcebar button{min-height:31px;font-size:12px}#quality,#tip{display:none}
+ #looking{top:44%}.rail{flex-direction:row;width:auto}.rail button{min-height:30px;min-width:33px}.rail #turn{padding:0;margin:0;border:0}.rail{padding:2px 5px}#reset{height:46px;width:46px}
+ #album .meta{flex-direction:row;align-items:end;margin-bottom:7px}#metaName{font-size:20px;margin-top:3px}.kicker{font-size:10px}#thumbs button{flex:1 0 80px;max-height:50px}
+ .partners .ghost,.frameLink,#sceneLabel{min-height:29px;font-size:12px;padding:0 11px}#timeline{height:19px;margin:3px 0}.controls button{min-height:29px}
+ #captions{bottom:calc(var(--foot) + 89px)}#captions b{font-size:15px}#captions span{font-size:12px}
+}
+@media (max-height:390px){.rail{display:none}#looking{top:43%}#notes h2{font-size:21px}#cover{bottom:28px}.headOptions b{display:none}.frameLink{font-size:11px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#notes #switchFilm{color:var(--warm);font-size:14px;min-height:39px;margin-bottom:15px}
+@media (max-width:368px){.controls{gap:4px}.controls .flex{gap:1px}#counter em{display:none}.frameLink{font-size:11px}#sceneLabel{font-size:11px}.frameLink i{display:none}#looking{top:32%}#cover{bottom:calc(var(--foot) + 48px)}#cover .launch button{padding:0 11px}}
+@media (max-width:680px) and (max-height:390px){#looking{top:35%}.partners{gap:4px}.partners .ghost{padding:0 9px}.partners .ghost i{display:none}.meta .kicker{font-size:10px}.location .frameLink{font-size:11px}#sourcebar{bottom:4px}#cover{bottom:19px}#cover small{max-width:295px}.launch{margin:8px 0}}
+.qualityBox{position:relative;display:inline-flex;align-items:center;gap:10px}
+.qualityBox select{border:1px solid #e5f3ff46;background:#0c141dd9;color:#ffe5c2;appearance:none;-webkit-appearance:none;line-height:1.5;font:14px system-ui;padding:9px 32px 9px 14px;border-radius:24px;cursor:pointer;min-height:38px}
+.qualityBox:after{content:'';display:block;position:absolute;right:14px;top:41%;width:6px;height:6px;transform:rotate(45deg);border:solid #ffe5c2;border-width:0 1.5px 1.5px 0;pointer-events:none}
+#notes .qualityBox{margin:0 8px 15px 0}#notes #switchFilm{display:inline-flex}
+#sourcebar{z-index:4}#quality{font-size:13px}
+@media(max-width:680px){.qualityBox select{font-size:13px;min-height:32px;padding:7px 28px 7px 12px}}
+@media(max-height:460px) and (max-width:820px){#sourcebar{bottom:8px}#sourcebar .qualityBox select{font-size:12px;min-height:28px;padding-block:5px}}
+
+</style>
+</head>
+<body data-mode="cover">
+<main id="stage">
+ <div class="backdrop"></div>
+ <canvas id="sky" aria-label="切尔诺贝利四号机组全景。按住鼠标拖动，或用方向键转动视角。" tabindex="0"></canvas>
+ <video id="reel" playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+ <div id="shade"></div>
+ <header class="chrome">
+  <a id="brand" href="./#panorama" title="回到放映厅"><span>04</span><b>四号机组</b><i></i><em>360°</em></a>
+  <div class="switch" aria-label="观看方式">
+   <button id="filmMode" aria-pressed="true"><i data-icon="movie"></i>全景影片</button>
+   <button id="frameMode" aria-pressed="false"><i data-icon="pano"></i>8K 定格</button>
+  </div>
+  <div class="headOptions">
+   <button id="guide" title="现场笔记与使用方法"><i data-icon="info"></i><b>笔记</b></button>
+   <button id="full" title="切换全屏  F"><i data-icon="full"></i></button>
+   <button id="hide" title="隐藏控件  H"><i data-icon="eye"></i></button>
+  </div>
+ </header>
+ <div class="chrome" id="looking">
+  <button title="回到建议视角  R" id="reset">
+   <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" stroke="currentColor" opacity=".42" fill="none"/>
+     <circle cx="32" cy="32" r="22.2" stroke="currentColor" stroke-dasharray="1.5 5.47" opacity=".66" fill="none"/>
+     <g id="needle"><path d="M32 4 37 12 32 10 27 12Z" fill="var(--warm)"/><path d="M32 60 35 54 29 54Z" fill="#fff9"/></g>
+     <circle cx="32" cy="32" r="9.2" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M32 18v9m0 10v9m-14-14h9m10 0h9" stroke="currentColor" fill="none"/>
+   </svg>
+  </button>
+  <div class="rail">
+   <button title="放大  +" id="zoomIn"><i data-icon="plus"></i></button>
+   <button title="缩小  −" id="zoomOut"><i data-icon="minus"></i></button>
+   <button id="turn" title="自动环看  A" aria-pressed="false"><i data-icon="turn"></i></button>
+  </div>
+ </div>
+ <div class="chrome" id="tip"><i data-icon="move"></i><span id="gesture">拖动环看　滚轮缩放</span></div>
+ <section id="cover" class="chrome">
+  <div class="kicker">1986　 /　历史情景重建</div>
+  <h1>一时二十三分</h1>
+  <p>从四号机组的夜班，到普里皮亚季的撤离。</p>
+  <div class="launch">
+   <button id="begin" class="cta"><i data-icon="play"></i>播放全景影片<span>01:00</span></button>
+   <button id="visit" class="ghost">漫看 13 处现场</button>
+  </div>
+  <small>片中有强光、爆炸和警报声。俄语通话及广播为重演。</small>
+ </section>
+ <div class="chrome" id="sourcebar">
+  <label class="qualityBox"><select aria-label="全景影片清晰度" id="vrQuality"></select></label><span id="quality">高清全景</span>
+ </div>
+ <div id="captions" hidden aria-live="off"><span id="when"></span><div><b id="cue"></b></div></div>
+ <section id="movieDesk" class="chrome">
+  <div class="location"><button id="sceneLabel" title="查看本段笔记"><span></span><b></b><i data-icon="info"></i></button><button class="frameLink" id="freeze"><i data-icon="pano"></i>看这一段的 8K 定格</button></div>
+  <div id="timeline"><div class="track"><div id="fill"></div></div><div id="markers"></div><input type="range" aria-label="影片进度" min="0" max="60" step="0.041666666666666664" value="0" id="scrub"><div id="hoverTime" hidden></div></div>
+  <div class="controls">
+   <div class="flex"><button title="上一段" id="previous"><i data-icon="prev"></i></button><button title="播放或暂停　空格" id="pause"><i data-icon="play"></i></button><button title="下一段" id="next"><i data-icon="next"></i></button>
+   <div id="counter">00:00 <em>/ 01:00</em></div></div>
+   <div class="flex"><button id="tracking" title="按视角改变声音方向，推荐佩戴耳机" aria-pressed="false"><i data-icon="phones"></i><span>随视角声场</span></button>
+   <button title="静音或恢复声音  M" id="mute" aria-pressed="false"><i data-icon="volume"></i></button>
+   <button id="cc" aria-pressed="true" title="打开或关闭字幕  C"><i data-icon="cc"></i></button></div>
+  </div>
+ </section>
+ <section id="album" class="chrome">
+  <div class="meta">
+   <div><div class="kicker" id="metaWhen"></div><h2 id="metaName"></h2></div>
+   <div class="partners"><button class="ghost" id="twin"><i data-icon="compare"></i><span>同角度对照</span></button><button class="ghost" id="fromHere"><i data-icon="play"></i>从这里播放</button></div>
+  </div>
+  <div class="gallery">
+   <button id="left" title="上一机位"><i data-icon="left"></i></button>
+   <div id="thumbs" aria-label="13 个全景机位"></div>
+   <button id="right" title="下一机位"><i data-icon="right"></i></button>
+  </div>
+ </section>
+ <div hidden id="loading" role="status"><div id="spinner"></div><span>载入中</span></div>
+ <div id="notify" role="status"></div>
+ <button hidden id="retry" class="cta"><i data-icon="play"></i>点击继续放映</button>
+ <button id="veil" aria-label="关闭侧栏" hidden></button>
+ <aside id="notes" hidden>
+  <div class="flex"><h3>现场笔记</h3><button id="close" title="关闭  Esc"><i data-icon="x"></i></button></div>
+  <img id="notePic" alt=""><div id="noteTime" class="kicker"></div>
+  <h2 id="noteTitle"></h2>
+  <p id="context"></p>
+  <div id="otherLinks"><a href="./#sources">查阅史料</a><a href="./study.html?model=path">打开剖面</a></div>
+  <h4>怎样环看</h4>
+  <p>按住画面拖动，或用方向键转头。滚轮和双指控制远近。点右侧的圆形准星回到建议视角。全景影片在切换场景时重新对准主体。</p>
+  <p>从影片切至定格后，点“继续放映”会回到刚才停下的时间和朝向。按空格播放或暂停，按 H 隐藏控件，点画面可恢复。点击耳机图标，车辆和直升机的声音会跟随观察方向变化。</p>
+  <h4>画面与声音</h4>
+  <p>11 段动态全景和 13 张独立定格由三维场景直接渲染。镜头、动作、火势与下流过程含叙事演绎。定点环看仅能改变朝向和视野。</p>
+  <p>可选 2K、4K 与 5.7K 全景影片。画面卡顿时请选择流畅 2K。定格原图为 8K，手机默认以 4K 显示。随视角声场会额外载入 23 MB 音频。</p>
+  <label class="qualityBox"><select aria-label="全景影片清晰度" id="vrOptions"></select></label><button class="ghost" id="switchFilm">切换画质</button>
+  <div class="downloads"><a href="./walk.html?tour">随白班走进厂区</a><a href="./titles/panorama.srt" download>下载字幕</a></div>
+ </aside>
+ <div id="error" hidden><div><h3>全景未能载入</h3><p></p><a href="./">回到放映厅</a>　<a href="./media/short.mp4">直接看宽银幕版</a></div></div>
+ <noscript>请使用启用了 JavaScript 的浏览器观看。也可以<a href="./media/short.mp4">看一分钟宽银幕版</a>。</noscript>
+</main><script>const FILM={"shots":[{"k":"quiet","t":0,"p":-15,"f":46,"name":"夜班的灯","when":"4 月 26 日　凌晨","body":"在冷却池一侧上空回看四号机组。高处的红白条纹结构是通风烟囱。顺着厂房看过去，长排屋顶下方是汽轮机大厅。","vp":-15},{"k":"register","t":4,"p":-13,"f":58,"name":"一张值班日志","when":"事故前　机组控制室","body":"两位职工在同一张桌前值班。向下看，笔尖正在日志上写“通信检查”。向侧面转，能看到联络电话和另一排仪表。工作记录和这里的人物都是虚构的。","vp":-13},{"k":"deck","t":9.75,"p":-21,"f":59,"name":"脚下的堆芯","when":"01:23:04　试验开始","body":"中央大厅的金属方块下方是反应堆堆芯。燃料裂变产生热量，水受热生成蒸汽，带动汽轮机。抬头可以看见换料设备和桥式起重机。","vp":-21},{"k":"rise","t":13.48,"p":-21,"f":59,"name":"第一次冲击","when":"01:23:43　功率急升","body":"反应堆功率急升，蒸汽压力骤增。第一次爆炸通常归因于蒸汽。画面放慢了这短短几秒，构件的位移和散落方向属于情景模拟。","vp":-21},{"k":"rupture","t":15,"p":-20,"f":49,"name":"屋顶裂开的一刻","when":"4 月 26 日　第二次爆炸","body":"两声爆炸相隔约两三秒，第二次的具体机理仍有不确定性。屋顶遭到破坏，燃料和石墨碎片被抛出。镜头里的爆炸与核武器爆炸的机制不同。","vp":-20},{"k":"plume","t":18.34,"p":-18,"f":48,"name":"火势与烟柱","when":"事故后　放射性物质释放","body":"碎片引燃多处屋面。受损堆芯持续向外界释放放射性物质。转动视角，可以看到相邻机组和厂房之间的距离。烟的颜色无法指示辐射水平。","vp":-20},{"k":"convoy","t":22.5,"p":3,"f":57,"name":"第一批消防车","when":"4 月 26 日　厂区道路","body":"消防车赶往厂房。影片中可以跟随警灯转身，看第二辆车从同一条道路驶过。出车方向、车型细部和抵达间隔根据叙事需要重建。","vp":4},{"k":"hose","t":27.5,"p":3,"f":61,"name":"屋面上的水线","when":"4 月 26 日　阻止火势蔓延","body":"消防员用水带扑救屋面火灾。先期队员穿着常规消防装备，面对强辐射和放射性污染，防护严重不足。片中动作只用于讲述当时的处境。","vp":4},{"k":"relief","t":33.5,"p":-24,"f":56,"name":"从空中接近","when":"4 月 27 日起　空投","body":"直升机飞向暴露的反应堆上空，投下封堵材料。转动视角可同时观察机身、受损厂房与下方烟气。航线和空投落点均为示意。","vp":-24},{"k":"leaving","t":38.5,"p":-3,"f":60,"name":"离开普里皮亚季","when":"4 月 27 日　14:00","body":"事故约 36 小时后，居民有组织地疏散。约三小时内，约 4.5 万人离开了普里皮亚季。这里重建了一段街区，车辆数量按画面缩减，广播为俄语重演。","vp":-3},{"k":"flowing","t":45.75,"p":-4,"f":62,"name":"高温的流动","when":"堆芯下方　路径示意","body":"燃料与混凝土等材料相互作用，熔融物沿结构破口和通道向下移动。凝固与流动不能简单看成垂直熔穿。这里把不同时段压缩在一起。","vp":-4},{"k":"cold","t":50.75,"p":-4,"f":62,"name":"探照灯下的“象脚”","when":"+6 米层　217/2 室","body":"一支熔融物在这里凝固，形成“象脚”。另一支到达了 0 米层水池。反应堆底板下缘约在 +12 米层。标高以厂房零米层为基准，无法据此换算出钻入地下的深度。","vp":-4},{"k":"after","t":55.75,"p":-32,"f":53,"name":"火光散去以后","when":"事故之后　受损厂房","body":"屋面火灾被扑灭后，堆芯仍持续释放放射性物质。到 5 月 6 日前后，释放量大幅下降。污染和人员伤害并未随之结束。此处为事故后阶段的概括画面。","vp":-32}],"tape":[["quiet",0],["register",96],["deck",234],["rupture",360],["convoy",540],["hose",660],["relief",804],["leaving",924],["flowing",1098],["cold",1218],["after",1338]],"lines":[[0,94,"1986 年 4 月 26 日　凌晨","切尔诺贝利核电站，四号机组。"],[96,163,"机组控制室","有人填写日志，有人接听电话。"],[165,232,"01:23:04","汽轮发电机惰走试验开始。"],[234,312,"中央大厅","盖板之下，燃料裂变放热，蒸汽推动汽轮机。"],[313,359,"01:23:43","功率急升，蒸汽压力骤增。"],[361,428,"约两三秒后","第二次爆炸撕开屋顶，堆芯暴露。"],[430,508,"放射性物质释放","燃料和石墨碎块散落，屋面多处起火。"],[509,562,"俄语对讲重演","警报！四号机组起火！"],[564,658,"4 月 26 日　厂区道路","消防队赶往厂房，阻止火势蔓延。"],[660,709,"俄语对讲重演","紧急！需要支援！"],[710,800,"屋顶灭火","常规消防服难以防护强辐射。"],[804,901,"4 月 27 日起","直升机飞向暴露的反应堆，空投材料。"],[905,988,"普里皮亚季　广播重演","请注意！请注意！普里皮亚季的居民们。"],[989,1084,"4 月 27 日　14:00 开始疏散","现宣布临时疏散。请携带证件和必需品。"],[1098,1216,"堆芯下方　过程示意","燃料与建筑材料形成熔融物，沿通道下流。"],[1218,1335,"+6 米层　217/2 室","这里的“象脚”已经凝固，仍具有放射性。"],[1338,1434,"5 月 6 日前后","放射性释放量大幅下降，污染仍在。"]],"bins":{"film":{"count":42,"bytes":130298526,"sha":"47b72b0ee7f7579574829294d22279671cd108788637315c6f97d4beaa397f68"},"sound":{"count":20,"bytes":23040000,"sha":"8976964ab0f4c6ec4b417a3f544ee0252aa27510c1d8057625c4371c29490474"}},"file":"./media/vr57.mp4","sub":"./titles/panorama.srt"};
+(()=>{
+'use strict';
+const $ = id=>document.getElementById(id),sky=$('sky'),video=$('reel'),body=document.body;
+const shots=FILM.shots,tape=FILM.tape,lines=FILM.lines,dir='./thumb/';
+const params=new URLSearchParams(location.search),lookup=Object.fromEntries(shots.map((s,i)=>[s.k,i]));
+const deg=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),pad=n=>String(n).padStart(2,'0'),clock=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
+const icon={
+ movie:'<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M3 8h18M8 4 6 8m8-4-2 4m8-4-2 4m-7 3 4 2.4-4 2.5Z"/>',
+ pano:'<path d="M2 5q10-4 20 0v14q-10-4-20 0ZM6 15l4.4-5 3 3L16 11l3 4"/><circle cx="15.8" cy="7.3" r=".7"/>',
+ x:'<path d="m6 6 12 12M18 6 6 18"/>',full:'<path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/>',shrink:'<path d="M8 3v6H2m20 0h-6V3M2 15h6v6m8 0v-6h6"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.3"/>',
+ turn:'<path d="M7 15C.4 13 1.4 8 12 8s12 6.5.5 8m2-3-3 3 3 3"/><path d="M7 6V4M17 6V4"/>',
+ move:'<path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/>',
+ eye:'<path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.3"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',arrow:'<path d="M3 12h17m-6-6 6 6-6 6"/>',
+ play:'<path fill="currentColor" d="M7 4v16l13-8Z"/>',pause:'<path stroke-width="4" d="M8 5v14m8 0V5"/>',
+ prev:'<path fill="currentColor" d="M18 5 7 12l11 7Z"/><path d="M5 5v14"/>',next:'<path fill="currentColor" d="m6 5 11 7-11 7Z"/><path d="M19 5v14"/>',
+ left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',
+ volume:'<path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q6 7 0 14"/>',
+ mute:'<path d="M3 9h4l5-5v16l-5-5H3Zm13 0 6 6m0-6-6 6"/>',
+ cc:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 10c-5-3-5 7 0 4m8-4c-5-3-5 7 0 4"/>',
+ compare:'<path d="M12 2v20M9 5H3v14h6M15 5h6v14h-6M5 12h4m6 0h4"/>',
+ phones:'<path d="M3 15v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="4" height="8" rx="2"/><rect x="17" y="12" width="4" height="8" rx="2"/>',
+ folder:'<path d="M3 8V5a1 1 0 0 1 1-1h6l2 3h7q2 0 2 2v1M3 9h19l-3 10H3Z"/>'
+};
+const glyph=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">'+icon[k]+'</svg>';
+for(const node of document.querySelectorAll('[data-icon]'))node.innerHTML=glyph(node.dataset.icon);
+for(const b of document.querySelectorAll('button[title]'))b.setAttribute('aria-label',b.title);
+const press=(k,v)=>$(k).setAttribute('aria-pressed',String(!!v));
+let mode='cover',index=lookup.rupture,segment=-1,rev=0,yaw=0,pitch=-20,fov=49,turning=false,cc=true,muted=false;
+let autoTimer,noticeTimer,tipTimer,loadTimer,loading=false,lastTick=performance.now(),manual=false,busySeek=false,dirty=true,frames=0,texReady=false;
+let srcImg=null,loaded='',isFile=false,bookmark=null,instant=0;
+const hide=()=>{if(!loading&&$('notes').hidden)body.classList.add('hidden')};
+function show(){body.classList.remove('hidden');manual=false;clearTimeout(autoTimer);if(mode==='film'&&!video.paused&&!loading&&!busySeek)autoTimer=setTimeout(hide,2850)}
+function toast(s,ms=2750){let a=$('notify');a.textContent=s;a.classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>a.classList.remove('visible'),ms)}
+function fail(s){$('error').querySelector('p').textContent=s;$('error').hidden=false;busy('')}
+function busy(s){
+ loading=!!s;clearTimeout(loadTimer);
+ if(!s){$('loading').hidden=true;return}
+ $('loading').querySelector('span').textContent=s;
+ if($('loading').hidden)loadTimer=setTimeout(()=>{$('loading').hidden=false},114)
+}
+function hint(){clearTimeout(tipTimer);$('tip').classList.add('up');tipTimer=setTimeout(()=>$('tip').classList.remove('up'),4950)}
+function select(v){
+ mode=v;body.dataset.mode=v;show();$('tip').classList.remove('up');
+ press('filmMode',v!=='still');press('frameMode',v==='still');
+ $('captions').hidden=true;$('retry').hidden=true;
+ if(v!=='film'){video.pause();killField();$('pause').firstElementChild.innerHTML=glyph('play')}
+}
+function vhome(s,film=false){
+ yaw=innerWidth/innerHeight<.899&&s.k==='register'?-18:0;
+ pitch=film?s.vp:s.p;
+ let f=s.f;
+ if(film){
+  if(s.k==='relief')f=63;
+  if(s.k==='convoy')f=65;
+ }
+ fov=clamp(f+Math.max(0,1.47-innerWidth/innerHeight)*23,28,88);
+ dirty=true
+}
+function spin(v){turning=v;press('turn',v);if(v)toast('自动环看已开始，拖动画面即可停下')}
+function widen(k){fov=clamp(fov*k,20,102);dirty=true}
+function home(){spin(false);vhome(shots[index],mode==='film');if(mode==='cover'){yaw=-19;pitch=-17;fov=innerWidth/innerHeight<.9?76:55}dirty=true;show()}
+function flip(){
+ if(body.classList.contains('hidden'))show();else{hide();manual=true}
+}
+const ctxOptions={antialias:false,alpha:false,depth:false,stencil:false,preserveDrawingBuffer:false,powerPreference:'high-performance'};
+const gl=sky.getContext('webgl2',ctxOptions)||sky.getContext('webgl',ctxOptions);
+if(!gl){fail('浏览器没有启用 WebGL。请用开启硬件加速的浏览器打开本页。');return}
+let imageWidth=0,imageHeight=0,program,uniforms,tex;
+const web2=typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
+const maxTex=gl.getParameter(gl.MAX_TEXTURE_SIZE),limited=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<1100;
+const maxPhoto=Math.min(maxTex,limited?4096:8192);
+function setup(){
+ function shader(stage,code){
+  const s=gl.createShader(stage);gl.shaderSource(s,code);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s
+ }
+ let v='attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}';
+ let f='precision highp float;varying vec2 q;uniform vec4 gaze;uniform sampler2D tex;uniform vec2 wh;'+
+ 'void main(){vec2 a=q*wh;float y=gaze.x;float h=gaze.y;vec3 r=normalize(vec3(a.x,a.y*cos(h)+sin(h),cos(h)-a.y*sin(h)));'+
+ 'float u=.5+(.159154943091895)*(atan(r.x,r.z)+y);float v=.5-asin(clamp(r.y,-1.,1.))*.31830988618;'+
+ 'gl_FragColor=texture2D(tex,vec2(fract(u),v));}';
+ program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,v));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,f));gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);let mesh=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mesh);
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ let loc=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ uniforms=['gaze','wh'].map(k=>gl.getUniformLocation(program,k));gl.uniform1i(gl.getUniformLocation(program,'tex'),0);
+ tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,web2?gl.REPEAT:gl.CLAMP_TO_EDGE);
+ texReady=false;imageWidth=0;imageHeight=0
+}
+function scale(){
+ let d=Math.min(devicePixelRatio||1,2,Math.sqrt((limited?3300000:9200000)/Math.max(1,innerWidth*innerHeight)));
+ sky.width=Math.round(sky.clientWidth*d);sky.height=Math.round(sky.clientHeight*d);gl.viewport(0,0,sky.width,sky.height);
+ dirty=true
+}
+try{setup();scale()}catch(e){fail(e.message);return}
+let oldAspect=innerWidth/innerHeight;
+addEventListener('resize',()=>{
+ let ratio=innerWidth/innerHeight;
+ if(Math.abs(Math.log(oldAspect/ratio))>.19){
+  fov=clamp(fov+23*(Math.max(0,1.47-ratio)-Math.max(0,1.47-oldAspect)),20,96);
+  oldAspect=ratio
+ }
+ scale();if(mode==='still')requestAnimationFrame(updateCard)
+});
+sky.addEventListener('webglcontextlost',e=>{e.preventDefault();video.pause();texReady=false;toast('图形设备正在恢复，影片已暂停')});
+sky.addEventListener('webglcontextrestored',()=>{setup();scale();if(mode==='film'){push(video,true)}else if(srcImg)push(srcImg,false)});
+function push(source,moving){
+ let w=moving?source.videoWidth:source.width,h=moving?source.videoHeight:source.height;
+ if(!w||!h||gl.isContextLost()||moving&&source.readyState<2)return;
+ if(w>maxTex||h>maxTex)throw Error('图像大小超出图形设备支持范围。请选择流畅 2K。');
+ if(imageWidth===w&&imageHeight===h&&moving&&web2)gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,source);
+ else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
+ if(w!==imageWidth||h!==imageHeight){
+  if(gl.getError()!==gl.NO_ERROR)throw Error('全景贴图没有载入。请刷新页面。');
+  imageWidth=w;imageHeight=h;
+ }
+ texReady=true;dirty=true;frames++
+}
+function draw(){
+ if(!texReady)return;
+ pitch=clamp(pitch,-89.95,89.95);yaw=(yaw%360+540)%360-180;
+ let f=Math.tan(.5*fov*deg);
+ gl.uniform4f(uniforms[0],yaw*deg,pitch*deg,0,0);
+ gl.uniform2f(uniforms[1],f*sky.width/Math.max(1,sky.height),f);
+ gl.drawArrays(gl.TRIANGLES,0,3);dirty=false;
+ $('needle').setAttribute('transform','rotate('+(-yaw)+' 32 32)');
+ if(field.on)weights()
+}
+// A byte-addressable media origin replaces the local script capsules.
+async function store(kind,progress,consume){
+ const response=await fetch('./media/field.pcm');
+ if(!response.ok)throw Error('声场载入中断，请重试。');
+ const whole=FILM.bins.sound.bytes;
+ if(!response.body?.getReader){
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if(bytes.byteLength!==whole)throw Error('声场长度不匹配');
+  consume(bytes);return
+ }
+ const reader=response.body.getReader();
+ let carry=new Uint8Array(0),done=0,last=0;
+ for(;;){
+  const r=await reader.read();if(r.done)break;
+  const chunk=new Uint8Array(carry.length+r.value.length);
+  chunk.set(carry);chunk.set(r.value,carry.length);
+  let n=chunk.length-chunk.length%12;
+  if(n)consume(chunk.subarray(0,n));
+  carry=chunk.slice(n);done+=n;
+  const pct=Math.floor(done*100/whole);
+  if(pct-last>=7){toast('载入多声道声场　'+pct+'%',2500);last=pct}
+ }
+ if(done!==whole||carry.length)throw Error('声场长度不匹配')
+}
+let waitingPhoto;
+async function snapshot(k,cover){
+ waitingPhoto?.abort();
+ waitingPhoto=new AbortController();
+ const wide=!cover&&maxPhoto>4096;
+ const url=(wide?'./pano/':'./detail/')+k+'.jpg';
+ const r=await fetch(url,{signal:waitingPhoto.signal});
+ if(!r.ok)throw Error('定格载入中断，请刷新页面。');
+ let blob=await r.blob(),wanted=Math.min(maxPhoto,wide?8192:4096);
+ if(window.createImageBitmap)try{
+  return await createImageBitmap(blob,{resizeWidth:wanted,resizeHeight:wanted/2,resizeQuality:'high'})
+ }catch(e){}
+ let img=new Image(),src=URL.createObjectURL(blob);img.src=src;
+ try{await img.decode()}finally{URL.revokeObjectURL(src)}
+ if(img.width>wanted){let c=document.createElement('canvas');c.width=wanted;c.height=wanted/2;c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c}
+ return img
+}
+
+async function still(i,keep=false,cover=false){
+ const op=++rev,s=shots[i];
+ if(mode==='film'&&i===index&&!loading&&!video.ended){
+  bookmark={index:i,time:video.currentTime};keep=true
+ }else bookmark=null;
+ $('fromHere').lastChild.textContent=bookmark?'继续放映':'从这里播放';
+ index=i;select(cover?'cover':'still');spin(false);
+ busy('载入全景定格');updateCard();segment=-1;
+ try{
+  let x=await snapshot(s.k,cover);
+  if(op!==rev){x.close?.();return}
+  if(srcImg)srcImg.close?.();srcImg=x;push(x,false);
+  if(!keep){vhome(s);if(cover){yaw=-19;pitch=-17;fov=innerWidth/innerHeight<.9?76:55}}
+  busy('');if(cover)hint();draw()
+ }catch(e){if(op===rev)fail(e.message)}
+}
+// The direct field is rotated into the current camera axes. The stereo
+// ambience and score stay diffuse. A regular two-channel soundtrack is
+// always available without Web Audio, including in the native movie.
+const field={ctx:null,source:null,buffer:null,gains:[],out:null,on:false,starting:false,origin:0,lastSync:0,lastDrift:0};
+function volume(){
+ video.muted=muted||field.on;
+ if(field.out)field.out.gain.setTargetAtTime(muted?0:1,field.ctx.currentTime,.016);
+ press('mute',muted);$('mute').firstElementChild.innerHTML=glyph(muted?'mute':'volume')
+}
+function killField(){
+ let s=field.source;field.source=null;if(s){try{s.stop()}catch(e){}s.disconnect()}
+}
+function weights(){
+ if(!field.gains.length)return;
+ let a=deg*yaw,b=deg*pitch,r=[Math.cos(a),0,-Math.sin(a)],f=[Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)];
+ for(let j=0;j<2;j++)for(let i=0;i<3;i++)field.gains[j][i].gain.setTargetAtTime(.118*f[i]+(j?.451:-.451)*r[i],field.ctx.currentTime,.018)
+}
+function playField(){
+ killField();
+ if(!field.on||!field.buffer||mode!=='film'||video.paused||video.ended||video.seeking||video.readyState<2||video.currentTime>=59.995)return;
+ let c=field.ctx;
+ if(c.state!=='running'){c.resume().catch(()=>{});return}
+ let s=field.source=c.createBufferSource();
+ s.buffer=field.buffer;s.channelInterpretation='discrete';s.connect(field.split);
+ let at=c.currentTime,off=video.currentTime;
+ field.origin=at-off;field.lastSync=at;s.start(at,off)
+}
+async function tracking(){
+ if(field.starting)return;
+ if(field.on){field.on=false;press('tracking',false);killField();volume();toast('已切换至普通立体声');return}
+ field.starting=true;
+ try{
+  let c=field.ctx=field.ctx||new (window.AudioContext||window.webkitAudioContext)();
+  await c.resume();
+  if(!field.buffer){
+   toast('正在载入随视角变化的声场…',6500);
+   const b=c.createBuffer(6,60*32000,32000);
+   let n=0;
+   await store('sound',null,a=>{
+    let v=new Int16Array(a.buffer,a.byteOffset,a.length/2);
+    if(v.length%6)throw Error('声道长度不匹配');
+    for(let i=0;i<6;i++){
+     let array=b.getChannelData(i);
+     for(let j=i,k=n;j<v.length;j+=6,k++)array[k]=v[j]/32768
+    }
+    n+=v.length/6
+   });
+   if(n!==b.length)throw Error('声场长度不匹配');
+   field.buffer=b;
+   let split=field.split=c.createChannelSplitter(6),merger=c.createChannelMerger(2);
+   for(let j=0;j<2;j++){
+    split.connect(merger,j,j);let w=c.createGain();w.gain.value=.601;split.connect(w,2);w.connect(merger,0,j);
+    field.gains[j]=[];
+    for(let i=0;i<3;i++){
+     let g=c.createGain();field.gains[j].push(g);g.gain.value=0;
+     split.connect(g,3+i);g.connect(merger,0,j)
+    }
+   }
+   field.out=c.createGain();merger.connect(field.out);field.out.connect(c.destination);
+   c.addEventListener('statechange',()=>{if(field.on&&c.state==='running')playField()})
+  }
+  if(c.state!=='running')throw Error('声音权限未开启');
+  field.on=true;weights();playField();volume();press('tracking',true);toast('随视角声场已开启，推荐戴耳机环看')
+ }catch(e){console.warn('audio',e.message);field.on=false;volume();toast('声场暂不可用，已保留普通立体声')}
+ finally{field.starting=false}
+}
+function monitor(){
+ let c=field.ctx;
+ if(!field.on||!c||video.seeking||video.paused||video.ended||video.readyState<3)return;
+ if(c.state!=='running'){field.on=false;killField();volume();press('tracking',false);return}
+ if(!field.source){playField();return}
+ if(c.currentTime-field.lastSync<.41)return;
+ let drift=c.currentTime-field.origin-video.currentTime;
+ field.lastDrift=drift;field.lastSync=c.currentTime;
+ if(Math.abs(drift)>.094)playField()
+}
+function where(t){
+ let a=0;for(let j=1;j<tape.length;j++)if(t*24+.012>=tape[j][1])a=j;
+ return a
+}
+function card(t){let j=0;for(let i=1;i<shots.length;i++)if(t+.0005>=shots[i].t)j=i;return j}
+function updateCard(){
+ let s=shots[index];
+ $('sceneLabel').querySelector('span').textContent=pad(Math.max(0,segment)+1)+' / 11';
+ $('sceneLabel').querySelector('b').textContent=s.name;
+ $('metaName').textContent=s.name;$('metaWhen').textContent=pad(index+1)+' / 13　'+s.when;
+ let pair=matches[s.k];$('twin').hidden=!pair;
+ if(pair)$('twin').querySelector('span').textContent=pair[1];
+ for(let [i,b] of [...$('thumbs').children].entries())b.setAttribute('aria-pressed',i===index?'true':'false');
+ let thumb=$('thumbs').children[index];
+ if(mode==='still')$('thumbs').scrollTo({left:thumb.offsetLeft-$('thumbs').offsetLeft+thumb.offsetWidth/2-$('thumbs').clientWidth/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ if(!$('notes').hidden)writeNote()
+}
+let previousLine=-2,lastClock="";
+function timeUI(t){
+ const pos=clamp(t,0,60),now=where(pos),current=card(pos);
+ if(segment!==now){segment=now;index=current;spin(false);vhome(shots[lookup[tape[now][0]]],true);updateCard()}
+ if(index!==current){index=current;updateCard()}
+ $('fill').style.width=(pos/60*100)+'%';if(!busySeek)$('scrub').value=pos;
+ let stamp=clock(pos);
+ if(stamp!==lastClock){lastClock=stamp;$('counter').innerHTML=stamp+' <em>/ 01:00</em>'}
+ const j=lines.findIndex(l=>pos*24+.008>=l[0]&&pos*24+.008<l[1]);
+ if(j!==previousLine){
+  previousLine=j;if(j>=0){$('when').textContent=lines[j][2];$('cue').textContent=lines[j][3]}
+ }
+ const hideCue=mode!=='film'||!cc||j<0||loading;
+ if($('captions').hidden!==hideCue)$('captions').hidden=hideCue
+}
+function renderMovie(t){
+ if(mode!=='film'||video.readyState<2||video.seeking||!loaded)return;
+ try{push(video,true)}catch(e){video.pause();fail(e.message);return}
+ instant=t;timeUI(t);draw()
+}
+let painted=-1;
+if(video.requestVideoFrameCallback){
+ let onFrame=(_,info)=>{if(mode==='film'&&!video.seeking){painted=video.currentTime;renderMovie(info.mediaTime)}video.requestVideoFrameCallback(onFrame)};
+ video.requestVideoFrameCallback(onFrame)
+}
+const once=(o,event)=>new Promise((ok,bad)=>{
+ let cleanup=()=>{o.removeEventListener(event,yes);o.removeEventListener('error',no)};
+ let yes=()=>{cleanup();ok()},no=()=>{cleanup();bad(Error(o.error?.message||'当前设备无法解码这段影片。'))};
+ o.addEventListener(event,yes,{once:true});o.addEventListener('error',no,{once:true})
+});
+async function roll(){
+ if(mode!=='film')return;
+ $('retry').hidden=true;
+ if(field.on)field.ctx.resume().catch(()=>{});
+ try{await video.play();if(mode!=='film')video.pause()}catch(e){
+  if(mode==='film'&&e.name!=='AbortError'){$('retry').hidden=false;show()}
+ }
+}
+function rejoin(){
+ const saved=bookmark&&bookmark.index===index;
+ return film(saved?bookmark.time:shots[index].t,true,saved)
+}
+async function film(t=0,go=true,keep=false){
+ const op=++rev;select('film');spin(false);video.pause();segment=-1;busy('正在准备全景影片');
+ t=clamp(t,0,59.929);bookmark=null;
+ if(keep){segment=where(t);index=card(t);updateCard()}
+ timeUI(t);
+ try{
+  waitingPhoto?.abort();let url=sources[vrChoice][1];if(op!==rev)return;
+  if(loaded!==url){
+   loaded='';let prepared=once(video,'loadeddata');video.src=url;video.load();await prepared;
+   if(op!==rev)return;loaded=url
+  }
+  if(Math.abs(video.currentTime-t)>.013||video.seeking){
+   let seek=once(video,'seeked');video.currentTime=t;await seek
+  }
+  if(op!==rev)return;
+  if(srcImg){srcImg.close?.();srcImg=null}
+  busy('');renderMovie(video.currentTime);volume();if(go)await roll();show()
+ }catch(e){
+  if(op!==rev)return;
+  if(vrChoice>0){vrChoice--;loaded='';sourceLabel();toast('当前画质无法解码，尝试'+sources[vrChoice][0]);film(t,go,keep)}
+  else fail(e.message)
+ }
+}
+const sources=[
+ ['流畅 2K','./light/vr.mp4',2048],
+ ['高清 4K','./media/vr.mp4',3840],
+ ['超清 5.7K','./media/vr57.mp4',5760]
+];
+let vrChoice=limited||navigator.connection?.saveData||navigator.connection?.downlink<7||maxTex<3840?0:1;
+const opts=$('vrQuality'),sopts=$('vrOptions');
+function sourceLabel(){
+ isFile=vrChoice===2;
+ for(const menu of [opts,sopts])menu.value=String(vrChoice);
+ $('quality').textContent=['约 21 MB','约 70 MB','约 82 MB'][vrChoice];
+}
+for(const menu of [opts,sopts]){
+ for(let [i,[label,path,size]] of sources.entries()){
+  const option=new Option(label,''+i);
+  option.disabled=maxTex<size;
+  menu.add(option)
+ }
+}
+sourceLabel();
+opts.onchange=()=>{vrChoice=+opts.value;sourceLabel()};
+$('switchFilm').onclick=()=>{
+ const active=mode==='film',t=active?video.currentTime:mode==='still'?shots[index].t:0;
+ const keepPlaying=active?resumeAfter:true;
+ vrChoice=+sopts.value;sourceLabel();resumeAfter=false;notes(false);
+ toast('已选择'+sources[vrChoice][0]);film(t,keepPlaying,active)
+};
+let slowFlag;
+video.addEventListener('waiting',()=>{
+ clearTimeout(slowFlag);slowFlag=setTimeout(()=>{
+  if(mode==='film'&&!loading&&!video.paused&&video.readyState<3)
+   toast(vrChoice?'正在缓冲，可在笔记中切换至流畅 2K':'正在缓冲全景影片',3800)
+ },1500)
+});
+video.addEventListener('playing',()=>clearTimeout(slowFlag));
+
+video.addEventListener('playing',()=>{playField();$('pause').firstElementChild.innerHTML=glyph('pause');show()});
+video.addEventListener('pause',()=>{killField();$('pause').firstElementChild.innerHTML=glyph('play');show()});
+video.addEventListener('waiting',()=>{killField()});
+video.addEventListener('seeking',()=>{killField()});
+video.addEventListener('seeked',()=>{if(mode==='film'&&!loading){renderMovie(video.currentTime);playField()}});
+video.addEventListener('ended',()=>{show();killField();timeUI(60);toast('放映结束　可切换到 8K 定格继续环看',5000)});
+function toggle(){
+ if(mode==='cover')film(0);
+ else if(mode==='still')rejoin();
+ else if(video.ended||video.currentTime>=59.969)film(0);
+ else if(!loading){if(video.paused)roll();else video.pause()}
+}
+function seek(t){
+ if(mode!=='film'||!loaded||loading)return;
+ video.currentTime=clamp(t,0,59.956);timeUI(video.currentTime);show()
+}
+function step(k){
+ if(mode==='film'&&!loading){
+  const i=clamp(segment+k,0,tape.length-1);seek(tape[i][1]/24)
+ }else if(mode!=='film')still((index+k+shots.length)%shots.length)
+}
+const matches={deck:['rise','看冲击后'],rise:['deck','看冲击前'],flowing:['cold','看凝固后'],cold:['flowing','看流动时']};
+function writeNote(){
+ let s=shots[index];
+ $('notePic').src=dir+s.k+'.jpg';$('noteTime').textContent=s.when;
+ $('noteTitle').textContent=s.name;$('context').textContent=s.body
+}
+let resumeAfter=false;
+function notes(v){
+ $('notes').hidden=$('veil').hidden=!v;
+ if(v){
+  $('tip').classList.remove('up');
+  resumeAfter=mode==='film'&&!video.paused;video.pause();writeNote();$('notes').scrollTop=0;$('close').focus();spin(false)
+ }else{show();if(resumeAfter)roll();resumeAfter=false;sky.focus()}
+}
+function fullscreen(){
+ let d=document;if(d.fullscreenElement||d.webkitFullscreenElement){
+  let r=(d.exitFullscreen||d.webkitExitFullscreen);if(r)Promise.resolve(r.call(d)).catch(()=>toast('可用浏览器菜单退出全屏'))
+ }else{
+  let t=$('stage'),r=t.requestFullscreen||t.webkitRequestFullscreen;
+  if(!r){toast('可以横放手机，轻点画面收起控件');return}
+  Promise.resolve(r.call(t)).catch(()=>toast('请在浏览器窗口中使用全屏'))
+ }
+}
+for(let ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{$('full').firstElementChild.innerHTML=glyph(document.fullscreenElement||document.webkitFullscreenElement?'shrink':'full');scale()});
+function mute(){muted=!muted;volume();show()}
+function subtitles(){cc=!cc;press('cc',cc);if(mode==='film')timeUI(video.currentTime)}
+function bind(k,fn){$(k).addEventListener('click',e=>{e.stopPropagation();show();fn()})}
+for(let [id,fn] of Object.entries({begin:()=>film(),visit:()=>still(0),filmMode:toggle,frameMode:()=>mode==='cover'?still(0):mode==='film'?still(index):null,pause:toggle,previous:()=>step(-1),next:()=>step(1),left:()=>step(-1),right:()=>step(1),retry:roll,guide:()=>notes(true),sceneLabel:()=>notes(true),close:()=>notes(false),veil:()=>notes(false),full:fullscreen,hide:flip,tracking,mute,cc:subtitles,zoomIn:()=>widen(.81),zoomOut:()=>widen(1.219),turn:()=>spin(!turning),reset:home,freeze:()=>still(index),fromHere:rejoin,twin:()=>{let a=matches[shots[index].k];if(a)still(lookup[a[0]],true)}}))bind(id,fn);
+for(let j=0;j<shots.length;j++){
+ let b=document.createElement('button'),s=shots[j];b.title=s.name;b.setAttribute('aria-label',s.name);
+ b.innerHTML='<img draggable="false" alt="" src="'+dir+s.k+'.jpg"><span>'+pad(j+1)+'</span>';
+ b.onclick=()=>still(j);$('thumbs').append(b)
+}
+for(let [name,offset] of tape.slice(1)){
+ let l=document.createElement('i');l.style.left=offset/1440*100+'%';$('markers').append(l)
+}
+const slider=$('scrub');
+slider.addEventListener('pointerdown',()=>{busySeek=true;show()});
+slider.addEventListener('input',()=>seek(+slider.value));
+for(const v of ['pointerup','pointercancel','change','lostpointercapture'])slider.addEventListener(v,()=>{busySeek=false;show()});
+slider.addEventListener('pointermove',e=>{
+ let rect=slider.getBoundingClientRect(),x=clamp(e.clientX-rect.left,0,rect.width),t=60*x/rect.width,m=$('hoverTime');m.style.left=clamp(x,93,rect.width-93)+'px';m.hidden=false;
+ m.textContent=clock(t)+'　'+shots[card(t)].name
+});
+slider.addEventListener('pointerleave',()=>{$('hoverTime').hidden=true});
+let points=new Map(),dragged=false,pinch=0,beginX,beginY;
+function gap(){
+ let [a,b]=[...points.values()];return a&&b?Math.hypot(a[0]-b[0],a[1]-b[1]):0
+}
+sky.addEventListener('pointerdown',e=>{
+ if(e.button>0)return;spin(false);sky.setPointerCapture(e.pointerId);
+ if(!points.size){dragged=false;beginX=e.clientX;beginY=e.clientY}
+ points.set(e.pointerId,[e.clientX,e.clientY]);pinch=gap();$('tip').classList.remove('up')
+});
+sky.addEventListener('pointermove',e=>{
+ const p=points.get(e.pointerId);
+ if(!p){if(!manual&&e.pointerType==='mouse'&&mode==='film')show();return}
+ const dx=e.clientX-p[0],dy=e.clientY-p[1];
+ points.set(e.pointerId,[e.clientX,e.clientY]);
+ if(points.size===2){let r=gap();if(pinch&&r)widen(pinch/r);pinch=r;dragged=true}
+ else{
+  let f=2*Math.tan(fov*deg*.5)/sky.clientHeight/deg;
+  yaw-=dx*f;pitch+=dy*f;dirty=true;
+  if(Math.hypot(e.clientX-beginX,e.clientY-beginY)>4)dragged=true
+ }
+ if(dragged)body.classList.add('drag')
+});
+for(let k of ['pointerup','pointercancel','lostpointercapture'])sky.addEventListener(k,e=>{
+ if(!points.has(e.pointerId))return;
+ points.delete(e.pointerId);if(points.size)return;
+ body.classList.remove('drag');
+ if(!dragged&&k==='pointerup')flip();else if(!manual&&mode!=='film')show()
+});
+sky.addEventListener('wheel',e=>{e.preventDefault();widen(Math.exp(clamp(e.deltaY*(e.deltaMode?16:1),-284,284)*.0013))},{passive:false});
+sky.addEventListener('dblclick',e=>{e.preventDefault();home()});
+window.addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey)return;
+ let k=e.key.toLowerCase();
+ if(!$('notes').hidden){if(k==='escape')notes(false);return}
+ if(e.target===slider&&k.startsWith('arrow'))return;
+ if(k===' '&&e.target.matches('button')&&e.target.matches(':focus-visible'))return;
+ if(k==='escape')return show();
+ const action={' ':toggle,'h':flip,'a':()=>spin(!turning),'r':home,'f':fullscreen,'c':subtitles,'m':mute,']':()=>step(1),'[':()=>step(-1),'-':()=>widen(1.16),'=':()=>widen(.86),'+':()=>widen(.86),'arrowleft':()=>yaw-=4.3,'arrowright':()=>yaw+=4.3,'arrowup':()=>pitch+=3.6,'arrowdown':()=>pitch-=3.6};
+ if(action[k]){e.preventDefault();if(k.startsWith('arrow'))spin(false);action[k]();dirty=true}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='film')video.pause();killField()}});
+function loop(t){
+ const dt=Math.min(.13,(t-lastTick)*.001);lastTick=t;
+ if(turning&&!document.hidden){yaw+=6.3*dt;dirty=true}
+ if(mode==='film'&&!loading&&loaded&&!video.paused&&!video.seeking){
+  if(!video.requestVideoFrameCallback&&video.currentTime!==painted){painted=video.currentTime;renderMovie(painted)}
+  monitor()
+ }
+ if(dirty)draw();requestAnimationFrame(loop)
+}
+window.sphereStatus=()=>({mode,station:shots[index].k,turning,loading,segment,index,yaw,pitch,fov,imageWidth,imageHeight,frames,time:video.currentTime,painted:instant,cc,muted,paused:video.paused,ended:video.ended,field:field.on,drift:field.lastDrift,live:!!field.source,state:field.ctx?.state,native:isFile,level:vrChoice,quality:video.getVideoPlaybackQuality?.().droppedVideoFrames,ready:texReady,web2,glError:gl.getError(),error:$('error').hidden?'':$('error').innerText});
+requestAnimationFrame(loop);
+if(params.has('t'))film(Number(params.get('t'))||0,params.get('play')==='1');
+else if(params.has('scene'))still(lookup[params.get('scene')]??0);
+else still(lookup.rupture,false,true);
+})();
+</script></body></html>
